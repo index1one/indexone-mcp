@@ -132,7 +132,7 @@ Operation names, dataset ids, column names and filter values are always looked u
 
 - Stateless streamable HTTP: every request is self-contained, `POST` only (`GET`/`DELETE` return `405`), JSON responses returned directly — no SSE stream required.
 - Preview runs cache their outputs for two hours so `inspect_run` and `get_column_values` work across calls.
-- Long backtests return a `backtest_id` instead of holding the connection open; poll `get_backtest`.
+- `run_backtest` and `deploy_index` never hold the connection open: they return a `backtest_id` (and, for deploys, the pending `index_id`) immediately; poll `get_backtest` for the result.
 
 ## Support
 

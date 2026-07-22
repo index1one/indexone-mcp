@@ -21,7 +21,7 @@ Read-only. Times are ISO datetimes. Snapshot tools return the state at-or-before
 
 | Tool | Parameters | Description |
 |---|---|---|
-| `run_backtest` | **index_parameters**, start_time, end_time, wait_seconds | Simulate a workflow over history. Returns results inline if the run finishes within `wait_seconds`, otherwise a `backtest_id` to poll. Never creates a live index. |
+| `run_backtest` | **index_parameters**, start_time, end_time | Simulate a workflow over history. Validates, launches the run, and immediately returns a `backtest_id` — poll `get_backtest` until the status is `completed` or `failed`. Never creates a live index. |
 | `get_backtest` | **backtest_id**, include_series | Fetch a stored backtest: performance summary and, with `include_series=true`, the downsampled value series. After `deploy_index`, also reports the deployed live index id. |
 
 ## Discovery
@@ -55,6 +55,6 @@ Preview runs execute against real data but persist nothing. Outputs are cached f
 |---|---|---|
 | `validate_workflow` | **index_parameters** | Validate a candidate workflow against the manifest. Returns structured issues. |
 | `save_workflow` | **index_parameters**, workflow_id, name | Without `workflow_id`, creates a draft. With one, updates an owned workflow in place (a live workflow's changed operations trigger a reload). Always validated first; never changes stage. |
-| `deploy_index` | workflow_id, index_parameters, start_time, end_time, **confirm**, wait_seconds | Create a live index: runs a full backtest, persists its history, and registers the index for continuous scheduled calculation. Requires `confirm=true`. On long runs, poll `get_backtest(backtest_id)` — `deployed_index_id` appears there when done. |
+| `deploy_index` | workflow_id, index_parameters, start_time, end_time, **confirm** | Create a live index: runs a full backtest, persists its history, and registers the index for continuous scheduled calculation. Requires `confirm=true`. Returns the pending `index_id` + `backtest_id` immediately — poll `get_index(index_id)` or `get_backtest(backtest_id)` until it lands on `live` or `failed`. |
 
 There is no delete tool. Deletion stays in the Index One console.
