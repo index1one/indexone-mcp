@@ -120,9 +120,9 @@ get_example         copy wiring from a real pipeline
 get_operations      exact parameter schemas
 inspect_dataset     real columns, real values
 run_pipeline        preview against real data (nothing saved)
-validate_workflow   manifest, wiring and structure check
+validate_workflow   optional draft check (the run tools validate on their own)
 save_workflow       persist as a draft
-run_backtest        historical performance
+run_backtest        validates + simulates, returns a backtest_id immediately
 deploy_index        register a live index (confirm=true)
 ```
 
@@ -132,7 +132,7 @@ Operation names, dataset ids, column names and filter values are always looked u
 
 - Stateless streamable HTTP: every request is self-contained, `POST` only (`GET`/`DELETE` return `405`), JSON responses returned directly — no SSE stream required.
 - Preview runs cache their outputs for two hours so `inspect_run` and `get_column_values` work across calls.
-- `run_backtest` and `deploy_index` never hold the connection open: they return a `backtest_id` (and, for deploys, the pending `index_id`) immediately; poll `get_backtest` for the result.
+- `run_backtest` and `deploy_index` never hold the connection open: they validate synchronously, then return a `backtest_id` (and, for deploys, the pending `index_id`) immediately; poll `get_backtest` for the result — it absorbs part of the wait server-side, so polling back-to-back is fine.
 
 ## Support
 

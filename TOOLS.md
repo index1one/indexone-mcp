@@ -21,8 +21,8 @@ Read-only. Times are ISO datetimes. Snapshot tools return the state at-or-before
 
 | Tool | Parameters | Description |
 |---|---|---|
-| `run_backtest` | **index_parameters**, start_time, end_time | Simulate a workflow over history. Validates, launches the run, and immediately returns a `backtest_id` — poll `get_backtest` until the status is `completed` or `failed`. Never creates a live index. |
-| `get_backtest` | **backtest_id**, include_series | Fetch a stored backtest: performance summary and, with `include_series=true`, the downsampled value series. After `deploy_index`, also reports the deployed live index id. |
+| `run_backtest` | **index_parameters**, start_time, end_time | Simulate a workflow over history. Validates first (structured issues — no separate `validate_workflow` call needed), launches the run, and immediately returns a `backtest_id` — poll `get_backtest` until the status is `completed` or `failed`. Never creates a live index. |
+| `get_backtest` | **backtest_id**, include_series, max_points | Fetch a stored backtest: performance summary and, with `include_series=true`, the value series downsampled to `max_points` (default 500). Waits briefly server-side when the run is still in flight, so polling back-to-back is fine. After `deploy_index`, also reports the deployed live index id. |
 
 ## Discovery
 
@@ -53,7 +53,7 @@ Preview runs execute against real data but persist nothing. Outputs are cached f
 
 | Tool | Parameters | Description |
 |---|---|---|
-| `validate_workflow` | **index_parameters** | Validate a candidate workflow against the manifest. Returns structured issues. |
+| `validate_workflow` | **index_parameters** | Validate a candidate workflow against the manifest. Returns structured issues. Not needed before `run_backtest`/`deploy_index`/`save_workflow` — those validate automatically. |
 | `save_workflow` | **index_parameters**, workflow_id, name | Without `workflow_id`, creates a draft. With one, updates an owned workflow in place (a live workflow's changed operations trigger a reload). Always validated first; never changes stage. |
 | `deploy_index` | workflow_id, index_parameters, start_time, end_time, **confirm** | Create a live index: runs a full backtest, persists its history, and registers the index for continuous scheduled calculation. Requires `confirm=true`. Returns the pending `index_id` + `backtest_id` immediately — poll `get_index(index_id)` or `get_backtest(backtest_id)` until it lands on `live` or `failed`. |
 
