@@ -21,7 +21,7 @@ Read-only. Times are ISO datetimes. Snapshot tools return the state at-or-before
 
 | Tool | Parameters | Description |
 |---|---|---|
-| `run_backtest` | **index_parameters**, start_time, end_time | Simulate a workflow over history. Validates first (structured issues — no separate `validate_workflow` call needed), launches the run, and immediately returns a `backtest_id` — poll `get_backtest` until the status is `completed` or `failed`. Never creates a live index. |
+| `run_backtest` | **index_parameters**, start_time, end_time, verify | Simulate a workflow over history. Validates first (structured issues — no separate `validate_workflow` call needed), launches the run, and immediately returns a `backtest_id` — poll `get_backtest` until the status is `completed` or `failed`. Never creates a live index. |
 | `get_backtest` | **backtest_id**, include_series, max_points | Fetch a stored backtest: performance summary and, with `include_series=true`, the value series downsampled to `max_points` (default 500). Waits briefly server-side when the run is still in flight, so polling back-to-back is fine. After `deploy_index`, also reports the deployed live index id. |
 
 ## Discovery
@@ -45,16 +45,21 @@ Preview runs execute against real data but persist nothing. Outputs are cached f
 
 | Tool | Parameters | Description |
 |---|---|---|
-| `run_workflow` | **operations**, note | Run a single operation, sub-workflow or full workflow in preview mode. Returns per-operation state and an output summary (columns, shape, sample). |
+| `run_workflow` | operations, note | Run a single operation, sub-workflow or full workflow in preview mode. Returns per-operation state and an output summary (columns, shape, sample). |
 | `inspect_run` | op_id, view, column, limit, sample_rows, run_id | Introspect a cached run output — `schema`, `sample`, `shape`, `unique` or `stats`. Defaults to the most recent run. |
 | `get_column_values` | **column**, dataset_id, op_id, run_id, limit | Distinct values of a column, from a dataset or a cached run. The canonical way to find real filter values (sectors, countries, ratings). |
 
 ## Persistence
 
+> `verify` defaults to true on `run_backtest`, `save_workflow` and `deploy_index`:
+> the workflow is run once in preview first, and runtime problems come back as
+> actionable issues before any work is done. Set it false only to skip that
+> deliberately.
+
 | Tool | Parameters | Description |
 |---|---|---|
 | `validate_workflow` | **index_parameters** | Validate a candidate workflow against the manifest. Returns structured issues. Not needed before `run_backtest`/`deploy_index`/`save_workflow` — those validate automatically. |
-| `save_workflow` | **index_parameters**, workflow_id, name | Without `workflow_id`, creates a draft. With one, updates an owned workflow in place (a live workflow's changed operations trigger a reload). Always validated first; never changes stage. |
-| `deploy_index` | workflow_id, index_parameters, start_time, end_time, **confirm** | Create a live index: runs a full backtest, persists its history, and registers the index for continuous scheduled calculation. Requires `confirm=true`. Returns the pending `index_id` + `backtest_id` immediately — poll `get_index(index_id)` or `get_backtest(backtest_id)` until it lands on `live` or `failed`. |
+| `save_workflow` | **index_parameters**, workflow_id, name, verify | Without `workflow_id`, creates a draft. With one, updates an owned workflow in place (a live workflow's changed operations trigger a reload). Always validated first; never changes stage. |
+| `deploy_index` | workflow_id, index_parameters, start_time, end_time, **confirm**, verify | Create a live index: runs a full backtest, persists its history, and registers the index for continuous scheduled calculation. Requires `confirm=true`. Returns the pending `index_id` + `backtest_id` immediately — poll `get_index(index_id)` or `get_backtest(backtest_id)` until it lands on `live` or `failed`. |
 
 There is no delete tool. Deletion stays in the Index One console.

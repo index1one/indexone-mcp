@@ -1,9 +1,9 @@
-{
+﻿{
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.indexone/mcp",
   "title": "Index One",
   "description": "Query financial index data, run backtests, and deploy systematic investment strategies on Index One.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "websiteUrl": "https://indexone.io/docs/mcp",
   "repository": {
     "url": "https://github.com/index1one/indexone-mcp",
