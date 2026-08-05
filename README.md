@@ -19,7 +19,7 @@ Index One builds and calculates custom financial indices. The MCP server exposes
 
 - **Read index data** — metadata, historical value series, holdings, weightings, universes, and risk/return statistics for your team's indices and public ones.
 - **Backtest** — simulate any index definition over history, with performance summaries and value series.
-- **Build and deploy** — discover the pipeline operations and datasets available, preview a pipeline against real data, validate it, save it as a draft, and deploy it as a live, continuously calculated index.
+- **Build and deploy** — discover the workflow operations and datasets available, preview a workflow against real data, validate it, save it as a draft, and deploy it as a live, continuously calculated index.
 
 The server is a tool surface, not a chatbot: your client's own model does the reasoning and calls tools one at a time. Every call is scoped to your team.
 
@@ -105,7 +105,7 @@ Full reference with descriptions: [**TOOLS.md**](TOOLS.md).
 | Index data | `get_index`, `get_index_values`, `get_index_holdings`, `get_index_weightings`, `get_index_universe`, `get_index_stats` |
 | Backtesting | `run_backtest`, `get_backtest` |
 | Discovery | `list_operations`, `get_operations`, `list_examples`, `get_example`, `list_workflows`, `get_workflow`, `list_datasets`, `inspect_dataset` |
-| Preview | `run_pipeline`, `inspect_run`, `get_column_values` |
+| Preview | `run_workflow`, `inspect_run`, `get_column_values` |
 | Persistence | `validate_workflow`, `save_workflow`, `deploy_index` |
 
 Writes are deliberately narrow: an agent can save drafts and deploy an index — the latter only with `confirm=true`, after a full backtest, and never as an empty index — and there is no delete tool.
@@ -116,10 +116,10 @@ An index workflow is a DAG of operations: a trigger that sets the schedule, oper
 
 ```
 list_operations     what operations exist?
-get_example         copy wiring from a real pipeline
+get_example         copy wiring from a real workflow
 get_operations      exact parameter schemas
 inspect_dataset     real columns, real values
-run_pipeline        preview against real data (nothing saved)
+run_workflow        preview against real data (nothing saved)
 validate_workflow   optional draft check (the run tools validate on their own)
 save_workflow       persist as a draft
 run_backtest        validates + simulates, returns a backtest_id immediately

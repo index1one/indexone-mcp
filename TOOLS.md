@@ -30,10 +30,10 @@ Read-only. These exist so an agent never has to guess an operation name, dataset
 
 | Tool | Parameters | Description |
 |---|---|---|
-| `list_operations` | category | Available pipeline operations (id, name, description, category). No args lists everything plus the category list. |
+| `list_operations` | category | Available workflow operations (id, name, description, category). No args lists everything plus the category list. |
 | `get_operations` | **operation_ids** | Full parameter schema and output shape for specific operations. Fetch before using an operation. |
-| `list_examples` | search | Production-tested example pipelines, with optional substring search. |
-| `get_example` | example_ids, example_id | Fetch one or more example pipelines to copy correct wiring from. Passing several ids in `example_ids` is one call instead of many. |
+| `list_examples` | search | Production-tested example workflows, with optional substring search. |
+| `get_example` | example_ids, example_id | Fetch one or more example workflows to copy correct wiring from. Passing several ids in `example_ids` is one call instead of many. |
 | `list_workflows` | scope, search, limit | Live workflows. `scope` is `team`, `public` or `all`. |
 | `get_workflow` | **workflow_id** | One workflow by id, including the full `index_parameters` definition. |
 | `list_datasets` | — | The team's datasets (id, name, description). |
@@ -45,7 +45,7 @@ Preview runs execute against real data but persist nothing. Outputs are cached f
 
 | Tool | Parameters | Description |
 |---|---|---|
-| `run_pipeline` | **operations**, note | Run a single operation, sub-pipeline or full workflow in preview mode. Returns per-operation state and an output summary (columns, shape, sample). |
+| `run_workflow` | **operations**, note | Run a single operation, sub-workflow or full workflow in preview mode. Returns per-operation state and an output summary (columns, shape, sample). |
 | `inspect_run` | op_id, view, column, limit, sample_rows, run_id | Introspect a cached run output — `schema`, `sample`, `shape`, `unique` or `stats`. Defaults to the most recent run. |
 | `get_column_values` | **column**, dataset_id, op_id, run_id, limit | Distinct values of a column, from a dataset or a cached run. The canonical way to find real filter values (sectors, countries, ratings). |
 
