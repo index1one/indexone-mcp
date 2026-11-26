@@ -12,8 +12,8 @@ Read-only. Times are ISO datetimes. Snapshot tools return the state at-or-before
 |---|---|---|
 | `get_index` | **index_id** | Index metadata: name, description, stage/status, calendar settings, value series, and an operation summary. |
 | `get_index_values` | **index_id**, start_time, end_time, limit | Historical EOD value series with every value column (e.g. price return, total return). Long series are evenly downsampled to the point cap, always keeping the latest point. |
-| `get_index_holdings` | **index_id**, time, limit | Holdings snapshot — constituents with shares, weights and divisor. `limit` returns the top N by weight. |
-| `get_index_weightings` | **index_id**, time | Weighting snapshot. |
+| `get_index_holdings` | **index_id**, time, limit | The book the index holds — constituents with shares, weights and divisor, weights priced at `time` (default now: live quotes; a past date: its closes). `limit` returns the top N by weight. |
+| `get_index_weightings` | **index_id**, time | Rebalance target weights; corporate actions never change them. |
 | `get_index_universe` | **index_id**, time | Universe snapshot — the securities eligible for selection. |
 | `get_index_stats` | **index_id**, start_time, end_time, series | Risk/return summary: cumulative and annualized return, annualized volatility, max drawdown. `series` picks a value column. |
 
