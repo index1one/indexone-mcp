@@ -45,7 +45,7 @@ Preview runs execute against real data but persist nothing. Outputs are cached f
 
 | Tool | Parameters | Description |
 |---|---|---|
-| `run_workflow` | operations, note | Run a single operation, sub-workflow or full workflow in preview mode. Returns per-operation state and an output summary (columns, shape, sample). |
+| `run_workflow` | operations, time | Run a single operation, sub-workflow or full workflow in preview mode. Returns per-operation state and an output summary (columns, shape, sample). `time` is `YYYY-MM-DD` (through that day's end, UTC) or `YYYY-MM-DD HH:MM:SS`; defaults to the canvas index's last close before today (no canvas: yesterday's end, UTC). |
 | `inspect_run` | op_id, view, column, limit, sample_rows, run_id | Introspect a cached run output — `schema`, `sample`, `shape`, `unique` or `stats`. Defaults to the most recent run. |
 | `get_column_values` | **column**, dataset_id, op_id, run_id, limit | Distinct values of a column, from a dataset or a cached run. The canonical way to find real filter values (sectors, countries, ratings). |
 
