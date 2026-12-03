@@ -1,104 +1,113 @@
 # Index One MCP Server
 
-Remote [MCP](https://modelcontextprotocol.io) server for [Index One](https://indexone.io) — query financial index data, run backtests, and build and deploy systematic investment strategies from any MCP-capable client.
+Remote [MCP](https://modelcontextprotocol.io) server for [Index One](https://indexone.io): backtest a portfolio, build and deploy rules-based indices, and read index values, holdings and statistics from any MCP client.
 
 | | |
 |---|---|
 | **Endpoint** | `https://api.indexone.io/mcp` |
 | **Transport** | Streamable HTTP (stateless, POST only) |
-| **Auth** | OAuth 2.1, or a team API key in `x-api-key` |
+| **Sign-in** | OAuth 2.1 with your Index One account, in every client below. A team API key in `x-api-key` also works |
 | **Tools** | 22 |
 | **Registry** | [`io.indexone/mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=io.indexone) |
 | **Docs** | https://indexone.io/docs/mcp |
 
-> This repository is the public home for the server's manifest, tool reference and client examples. The server itself is hosted by Index One — there is nothing to install, build or run locally, and the server implementation is not open source.
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=indexone&config=eyJ1cmwiOiJodHRwczovL2FwaS5pbmRleG9uZS5pby9tY3AifQ%3D%3D)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Index_One-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522indexone%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.indexone.io%252Fmcp%2522%257D)
+
+This repository holds the server's registry manifest, tool reference and client examples, and a plugin that adds the server and three skills, in the formats Claude Code, Claude, ChatGPT, Codex, Cursor and Gemini CLI read. Index One hosts the server: there is nothing to install or run locally, and the server's code is not open source.
 
 ## What it does
 
-Index One builds and calculates custom financial indices. The MCP server exposes that platform as tools, so an agent can:
+- **Backtest a portfolio.** Give tickers and weights, such as `40% AAPL, 30% MSFT, 30% GOOGL` or `SPY 60 / AGG 40`. The agent copies the `personal_portfolio` example with your rows, backtests it, and reports the return, volatility and maximum drawdown with a link to share the result.
+- **Build and deploy an index.** Describe an index or paste a methodology. The agent finds operations and examples, previews each step on real market data, backtests the workflow, saves it as a draft, and deploys it as a live index calculated every day.
+- **Read index data.** Values, holdings, target weights, universes and risk statistics for your team's indices and public ones.
 
-- **Read index data** — metadata, historical value series, holdings, weightings, universes, and risk/return statistics for your team's indices and public ones.
-- **Backtest** — simulate any index definition over history, with performance summaries and value series.
-- **Build and deploy** — discover the workflow operations and datasets available, preview a workflow against real data, validate it, save it as a draft, and deploy it as a live, continuously calculated index.
+Every completed backtest result carries a `disclosure` (a hypothetical backtest is not investment advice), a `share_url` that opens it in Index One's data viewer, and the account's `usage` against its plan; `get_index_stats` gives its risk and return figures. The server is a tool surface, not a chatbot: your client's model does the reasoning.
 
-The server is a tool surface, not a chatbot: your client's own model does the reasoning and calls tools one at a time. Every call is scoped to your team.
+## Install
 
-## Authentication
-
-**OAuth** — clients that implement the MCP authorization spec (the Claude web and Desktop connectors, among others) need only the endpoint URL. You'll be sent to a sign-in page and log in with your normal Index One account; no key ends up in a config file.
-
-**API key** — everything else sends a team API key as the `x-api-key` header. This covers Claude Code, Cursor, VS Code and custom agents, which register on a random local port that OAuth providers can't pre-approve. Create and revoke keys in the Index One console under **Team → API Keys**.
-
-Both resolve to the same team scope. Rate limit is roughly 60 calls per minute per team; over that you get `429` with `Retry-After`.
-
-## Quick start
-
-### Claude (web or Desktop) — connector
-
-Settings → Connectors → Add custom connector, paste `https://api.indexone.io/mcp`, leave the advanced OAuth fields empty, and sign in with your Index One account.
+Every client signs in with OAuth: you log in with your Index One email and password in a browser window, and no key goes in a config file.
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http indexone https://api.indexone.io/mcp \
-  --header "x-api-key: YOUR_API_KEY"
+claude mcp add --transport http indexone https://api.indexone.io/mcp
 ```
 
-### Cursor — `~/.cursor/mcp.json`
+Then run `/mcp` in a session and sign in. To get the server together with the skills, install the plugin instead:
+
+```text
+/plugin marketplace add index1one/indexone-mcp
+/plugin install index-one@indexone
+```
+
+### Claude (web and Desktop)
+
+**Settings → Connectors → Add custom connector**, paste `https://api.indexone.io/mcp`, leave the advanced OAuth fields empty, and sign in.
+
+### ChatGPT
+
+At [chatgpt.com/plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**. Paste `https://api.indexone.io/mcp` and sign in.
+
+### Cursor
+
+Use the **Add to Cursor** button above, or add the server to `~/.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
-    "indexone": {
-      "url": "https://api.indexone.io/mcp",
-      "headers": { "x-api-key": "YOUR_API_KEY" }
-    }
+    "indexone": { "url": "https://api.indexone.io/mcp" }
   }
 }
 ```
 
-### VS Code — `.vscode/mcp.json`
+The button opens this install link: `cursor://anysphere.cursor-deeplink/mcp/install?name=indexone&config=eyJ1cmwiOiJodHRwczovL2FwaS5pbmRleG9uZS5pby9tY3AifQ%3D%3D`
+
+### VS Code
+
+Use the **Install in VS Code** button above, or add the server to `.vscode/mcp.json`:
 
 ```json
 {
   "servers": {
-    "indexone": {
-      "type": "http",
-      "url": "https://api.indexone.io/mcp",
-      "headers": { "x-api-key": "YOUR_API_KEY" }
-    }
+    "indexone": { "type": "http", "url": "https://api.indexone.io/mcp" }
   }
 }
 ```
 
-### Claude Desktop — `claude_desktop_config.json`
+### Gemini CLI
 
-Desktop reaches remote servers through the `mcp-remote` bridge:
-
-```json
-{
-  "mcpServers": {
-    "indexone": {
-      "command": "npx",
-      "args": [
-        "-y", "mcp-remote", "https://api.indexone.io/mcp",
-        "--header", "x-api-key:${INDEXONE_API_KEY}"
-      ],
-      "env": { "INDEXONE_API_KEY": "YOUR_API_KEY" }
-    }
-  }
-}
+```bash
+gemini extensions install https://github.com/index1one/indexone-mcp
 ```
 
-On Windows, use `"command": "cmd"` with `"args": ["/c", "npx", ...]` — Desktop resolves `npx` to a path containing a space, which breaks the launch. Write the header with no space after the colon; Desktop does not escape spaces inside arguments.
+The extension adds the server, the three skills and a short context file. To add only the server, run `gemini mcp add --transport http indexone https://api.indexone.io/mcp`. Sign in with `/mcp auth indexone`.
 
-### Anything else
+### Skills for any agent
 
-See [`examples/`](examples/) for a raw JSON-RPC call over curl and a Python client using the official MCP SDK.
+```bash
+npx skills add https://indexone.io
+```
+
+This installs the three skills (below) into Claude Code, Codex, Cursor and other agents that read Agent Skills. Add the server as well; the skills use its tools.
+
+### Any other client
+
+Point it at `https://api.indexone.io/mcp`. The server publishes OAuth discovery documents, accepts Client ID Metadata Documents and dynamic client registration, and accepts loopback redirects on any port. A client that cannot do OAuth sends a team API key in the `x-api-key` header; create keys in the Index One console under **Team → API keys**. [`examples/`](examples/) has a raw JSON-RPC call over curl and a Python client on the official MCP SDK, both with an API key.
+
+## Without signing in
+
+Some tools answer without an account: `list_operations`, `get_operations`, `list_examples`, `get_example`, `validate_workflow`, and the six `get_index*` tools on public indices. Any other call, or a private index, asks for sign-in. For now the `initialize` handshake also asks for sign-in, so most clients sign in when they connect; clients on protocol revision 2026-07-28, which skip the handshake, can call these tools signed out.
+
+Calls are rate-limited to 60 a minute per team, and 30 a minute per IP address when signed out. `run_backtest`, `save_workflow` and `deploy_index` also share a limit of 10 a minute. Over a limit you get `429` with `Retry-After`.
+
+## Plans
+
+The free Explore plan includes the API and this MCP server: 1 seat, 5 backtests a month over full point-in-time history, 10 AI messages a month, 1 API key, and 1 live index. The live index is calculated at the end of each day and is private to your account. Paid plans are at [indexone.io/pricing](https://indexone.io/pricing). When a call goes past the plan, the error says so with a link to that page.
 
 ## Tools
 
-Full reference with descriptions: [**TOOLS.md**](TOOLS.md).
+Full reference with every description and parameter: [**TOOLS.md**](TOOLS.md).
 
 | Group | Tools |
 |---|---|
@@ -108,31 +117,50 @@ Full reference with descriptions: [**TOOLS.md**](TOOLS.md).
 | Preview | `run_workflow`, `inspect_run`, `get_column_values` |
 | Persistence | `validate_workflow`, `save_workflow`, `deploy_index` |
 
-Writes are deliberately narrow: an agent can save drafts and deploy an index — the latter only with `confirm=true`, after a full backtest, and never as an empty index — and there is no delete tool.
+Writes are narrow. An agent can run backtests, save drafts and deploy an index; `deploy_index` needs `confirm=true` and never deploys an empty index. There is no delete tool.
 
 ## Building an index
 
-An index workflow is a DAG of operations: a trigger that sets the schedule, operations that select, filter and weight securities, and a `create_index_holdings` step that turns the result into holdings. Agents discover that shape rather than assuming it. The server ships instructions telling the client's model to follow this path:
+An index is a workflow: a graph of operations from a trigger that sets the schedule, through selection, filtering and weighting, to a step that stores the holdings. Agents look up operation names, dataset ids, columns and filter values with the tools rather than guessing them. The usual order:
 
-```
-list_operations     what operations exist?
-get_example         copy wiring from a real workflow
+```text
+list_operations     what operations exist
+get_example         copy the wiring of the closest example
 get_operations      exact parameter schemas
-inspect_dataset     real columns, real values
-run_workflow        preview against real data (nothing saved)
-validate_workflow   optional draft check (the run tools validate on their own)
-save_workflow       persist as a draft
-run_backtest        validates + simulates, returns a backtest_id immediately
-deploy_index        register a live index (confirm=true)
+inspect_dataset     real columns and values (get_column_values after a preview run)
+run_workflow        preview the whole workflow on real data; nothing is saved
+run_backtest        validate and simulate; returns a backtest_id at once, poll get_backtest
+save_workflow       keep it as a draft
+deploy_index        make it a live index (confirm=true)
 ```
 
-Operation names, dataset ids, column names and filter values are always looked up, never guessed.
+The server's instructions and the `build-index` skill carry the full working order.
+
+## The plugin
+
+The repository root is a plugin in the formats each client reads:
+
+| File | Read by |
+|---|---|
+| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code and the Claude plugin directory |
+| `plugin.json`, `mcp.json` ([Agent Plugins](https://agent-plugins.org)) | ChatGPT and Codex |
+| `.cursor-plugin/plugin.json` | Cursor |
+| `gemini-extension.json`, `GEMINI.md` | Gemini CLI |
+| `skills/` | All of them |
+
+The skills are instructions only:
+
+- `build-index` builds, backtests and deploys an index from a description or methodology.
+- `backtest-portfolio` backtests tickers and weights, reports and shares the result, and compares it with a benchmark.
+- `read-index-data` finds indices and reads their values, holdings, weights and statistics.
+
+The plugin runs nothing on your machine. It adds one remote MCP server, `https://api.indexone.io/mcp`; tool calls send their arguments there, and sign-in goes through Index One's OAuth.
 
 ## Notes
 
-- Stateless streamable HTTP: every request is self-contained, `POST` only (`GET`/`DELETE` return `405`), JSON responses returned directly — no SSE stream required.
-- Preview runs cache their outputs for two hours so `inspect_run` and `get_column_values` work across calls.
-- `run_backtest` and `deploy_index` never hold the connection open: they validate synchronously, then return a `backtest_id` (and, for deploys, the pending `index_id`) immediately; poll `get_backtest` for the result — it absorbs part of the wait server-side, so polling back-to-back is fine.
+- Stateless streamable HTTP: every request is self-contained and `POST` only (`GET` and `DELETE` return `405`). Responses are JSON, with no SSE stream needed.
+- Preview runs cache their outputs for two hours, so `inspect_run` and `get_column_values` work across calls.
+- `run_backtest` and `deploy_index` never hold the connection open. They validate, then return a `backtest_id` (and, for a deploy, the pending `index_id`) at once. `get_backtest` waits briefly on the server, so polling back to back is fine.
 
 ## Support
 

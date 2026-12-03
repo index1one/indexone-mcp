@@ -1,0 +1,10 @@
+{
+  "name": "index-one",
+  "version": "1.5.0",
+  "description": "Build, backtest and run custom financial indices with Index One.",
+  "mcpServers": {
+    "indexone": {
+      "httpUrl": "https://api.indexone.io/mcp"
+    }
+  }
+}

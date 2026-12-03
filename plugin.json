@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "index-one",
+  "version": "1.5.0",
+  "description": "Build, backtest and run custom financial indices with Index One: backtest a portfolio of tickers and weights, turn a methodology into a live index, and read index values, holdings and statistics.",
+  "author": {
+    "name": "Index One Limited",
+    "email": "support@indexone.io",
+    "url": "https://indexone.io"
+  },
+  "homepage": "https://indexone.io/docs/mcp",
+  "repository": "https://github.com/index1one/indexone-mcp",
+  "license": "MIT",
+  "keywords": ["index", "backtest", "portfolio", "etf", "quant", "finance"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Index One",
+        "shortDescription": "Build and backtest indices",
+        "longDescription": "Index One builds, backtests and runs rules-based indices, from a personal portfolio to an index family. This plugin lets ChatGPT work with Index One for you.\n\nWhat you can do:\n- Backtest a portfolio of tickers and weights: return, volatility and maximum drawdown, with a link to share the result.\n- Build a full index methodology (universe, screens, selection, weighting, rebalance schedule) from Index One's catalog of operations, and preview each step on real market data.\n- Save the workflow as a draft, or deploy it as a live index calculated every day with corporate actions handled. Deploying always asks for confirmation.\n- Read public indices and any index your team can access: values, holdings, weightings and risk statistics.\n\nWho it is for: individual investors testing an idea, developers and quant researchers, and index, product and ETF teams.\n\nWhat you need: an Index One account. Results are hypothetical and are not investment advice. No tool places trades or moves money.",
+        "developerName": "Index One Limited",
+        "category": "Finance",
+        "capabilities": ["Backtest a portfolio", "Build and backtest an index", "Read index values, holdings and statistics"],
+        "websiteURL": "https://indexone.io",
+        "supportURL": "https://indexone.io/contact",
+        "privacyPolicyURL": "https://indexone.io/privacy",
+        "termsOfServiceURL": "https://indexone.io/terms",
+        "defaultPrompt": [
+          "Backtest 40% AAPL, 30% MSFT and 30% GOOGL, rebalanced quarterly, and compare it with SPY.",
+          "Build and backtest an equal-weighted index of the 50 largest US companies, rebalanced quarterly.",
+          "Show the top 10 holdings of my live index and its return, volatility and max drawdown."
+        ]
+      }
+    }
+  }
+}

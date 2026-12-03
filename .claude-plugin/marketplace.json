@@ -1,0 +1,16 @@
+{
+  "name": "indexone",
+  "description": "Index One for Claude Code: the Index One MCP server with skills for building indices, backtesting portfolios and reading index data.",
+  "owner": {
+    "name": "Index One Limited",
+    "email": "support@indexone.io",
+    "url": "https://indexone.io"
+  },
+  "plugins": [
+    {
+      "name": "index-one",
+      "source": "./",
+      "description": "Build, backtest and run custom financial indices with Index One."
+    }
+  ]
+}

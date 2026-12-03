@@ -1,0 +1,19 @@
+{
+  "name": "index-one",
+  "displayName": "Index One",
+  "version": "1.5.0",
+  "description": "Build, backtest and run custom financial indices with Index One: backtest a portfolio of tickers and weights, turn a methodology into a live index, and read index values, holdings and statistics.",
+  "author": {
+    "name": "Index One Limited",
+    "email": "support@indexone.io",
+    "url": "https://indexone.io"
+  },
+  "homepage": "https://indexone.io/docs/mcp",
+  "repository": "https://github.com/index1one/indexone-mcp",
+  "license": "MIT",
+  "keywords": ["index", "backtest", "portfolio", "etf", "quant", "finance"],
+  "documentationUrl": "https://indexone.io/docs/mcp",
+  "supportUrl": "https://indexone.io/contact",
+  "privacyPolicyUrl": "https://indexone.io/privacy",
+  "termsOfServiceUrl": "https://indexone.io/terms"
+}
