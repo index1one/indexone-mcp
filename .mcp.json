@@ -2,7 +2,7 @@
   "mcpServers": {
     "indexone": {
       "type": "http",
-      "url": "https://api.indexone.io/mcp"
+      "url": "https://mcp.indexone.io"
     }
   }
 }

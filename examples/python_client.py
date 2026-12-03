@@ -14,7 +14,7 @@ import os
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
-ENDPOINT = "https://api.indexone.io/mcp"
+ENDPOINT = "https://mcp.indexone.io"
 
 
 def payload(result):

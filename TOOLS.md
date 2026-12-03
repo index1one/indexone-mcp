@@ -1,6 +1,6 @@
 # Tool reference
 
-All 22 tools of the Index One MCP server at `https://api.indexone.io/mcp`, with the descriptions the server serves. Required parameters are **bold**.
+All 22 tools of the Index One MCP server at `https://mcp.indexone.io`, with the descriptions the server serves. Required parameters are **bold**.
 
 Signed in, every tool is scoped to your team, and the read tools also reach public indices. The tools marked **yes** under *Signed out* also answer a caller with no credentials, the index tools for public indices only; any other call, or a private index, answers `401`, which starts sign-in. Signed-out calls are rate-limited per IP address at half the signed-in limit. For now the `initialize` handshake also asks for sign-in, so calling these tools signed out works for clients on protocol revision 2026-07-28, which skip the handshake.
 

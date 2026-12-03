@@ -13,7 +13,7 @@
   "keywords": ["index", "backtest", "portfolio", "etf", "quant", "finance"],
   "mcpServers": {
     "indexone": {
-      "url": "https://api.indexone.io/mcp"
+      "url": "https://mcp.indexone.io"
     }
   }
 }

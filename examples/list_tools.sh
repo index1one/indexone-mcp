@@ -8,7 +8,7 @@
 
 set -euo pipefail
 
-ENDPOINT="https://api.indexone.io/mcp"
+ENDPOINT="https://mcp.indexone.io"
 
 curl -sS -X POST "$ENDPOINT" \
   -H "content-type: application/json" \
