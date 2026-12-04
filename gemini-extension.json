@@ -1,6 +1,6 @@
 {
   "name": "index-one",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Build, backtest and run custom financial indices with Index One.",
   "mcpServers": {
     "indexone": {

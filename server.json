@@ -1,15 +1,20 @@
-{
+﻿{
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.indexone/mcp",
   "title": "Index One",
   "description": "Build, backtest and deploy custom financial indices, and query index values, holdings and weights.",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "websiteUrl": "https://indexone.io/docs/mcp",
   "repository": {
     "url": "https://github.com/index1one/indexone-mcp",
     "source": "github"
   },
   "icons": [
+    {
+      "src": "https://indexone.io/logo-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
     {
       "src": "https://indexone.io/favicon.png",
       "mimeType": "image/png",

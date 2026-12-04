@@ -8,7 +8,7 @@ description: Find Index One indices, your team's or public ones, and read their 
 ## Find the index
 
 - An id goes straight to the read tools: `idx_...` for a live index, `bkt_...` for a backtest.
-- To find one by name, call `list_workflows` with `scope` set to `team` (the default), `public` or `all`, and `search` holding every fragment the name might carry, in one call. The plain listing is cut at `limit`, so search rather than page through it.
+- To find one by name, call `list_workflows` with `scope` set to `team` (the default when signed in), `public` (the default signed out) or `all`, and `search` holding every fragment the name might carry, in one call. The plain listing is cut at `limit`, so search rather than page through it.
 - Without signing in, the `get_index*` tools read public indices by id. Finding indices by name and reading your team's indices need sign-in.
 
 ## Read it
