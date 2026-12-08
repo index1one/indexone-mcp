@@ -14,7 +14,7 @@ Remote [MCP](https://modelcontextprotocol.io) server for [Index One](https://ind
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=indexone&config=eyJ1cmwiOiJodHRwczovL21jcC5pbmRleG9uZS5pbyJ9)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Index_One-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522indexone%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.indexone.io%2522%257D)
 
-This repository holds the server's registry manifest and a plugin that adds the server and three skills, in the formats Claude Code, Claude, ChatGPT, Codex, Cursor and Gemini CLI read. Index One hosts the server: there is nothing to install or run locally, and the server's code is not open source.
+This repository holds the server's registry manifest and a plugin that adds the server and three skills, in the formats Claude Code, Claude, Codex, Cursor and Gemini CLI read. Index One hosts the server: there is nothing to install or run locally, and the server's code is not open source.
 
 ## What it does
 
@@ -142,8 +142,7 @@ The repository root is a plugin in the formats each client reads:
 
 | File | Read by |
 |---|---|
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code and the Claude plugin directory |
-| `plugin.json`, `mcp.json` ([Agent Plugins](https://agent-plugins.org)) | ChatGPT and Codex |
+| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code, the Claude plugin directory and Codex |
 | `.cursor-plugin/plugin.json` | Cursor |
 | `gemini-extension.json`, `GEMINI.md` | Gemini CLI |
 | `skills/` | All of them |
