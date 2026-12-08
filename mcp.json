@@ -8,7 +8,12 @@
         "com.openai": {
           "auth": {
             "type": "mixed",
-            "client": { "mode": "cimd" }
+            "authorizationUrl": "https://mcp.indexone.io/oauth/authorize",
+            "tokenUrl": "https://auth.indexone.io/oauth2/token",
+            "registrationUrl": "https://mcp.indexone.io/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
           }
         }
       }

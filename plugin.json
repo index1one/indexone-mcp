@@ -11,16 +11,27 @@
   "homepage": "https://indexone.io/docs/mcp",
   "repository": "https://github.com/index1one/indexone-mcp",
   "license": "MIT",
-  "keywords": ["index", "backtest", "portfolio", "etf", "quant", "finance"],
+  "keywords": [
+    "index",
+    "backtest",
+    "portfolio",
+    "etf",
+    "quant",
+    "finance"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Index One",
         "shortDescription": "Build and backtest indices",
-        "longDescription": "Index One builds, backtests and runs rules-based indices, from a personal portfolio to an index family. This plugin lets ChatGPT work with Index One for you.\n\nWhat you can do:\n- Backtest a portfolio of tickers and weights: return, volatility and maximum drawdown, with a link to share the result.\n- Build a full index methodology (universe, screens, selection, weighting, rebalance schedule) from Index One's catalog of operations, and preview each step on real market data.\n- Save the workflow as a draft, or deploy it as a live index calculated every day with corporate actions handled. Deploying always asks for confirmation.\n- Read public indices and any index your team can access: values, holdings, weightings and risk statistics.\n\nWho it is for: individual investors testing an idea, developers and quant researchers, and index, product and ETF teams.\n\nWhat you need: an Index One account. Results are hypothetical and are not investment advice. No tool places trades or moves money.",
+        "longDescription": "Index One builds, backtests and runs rules-based indices, from a personal portfolio to an index family. This plugin lets ChatGPT work with Index One for you.\n\nWhat you can do:\n- Backtest a portfolio of tickers and weights: return, volatility and maximum drawdown, with a link to share the result.\n- Build a full index methodology (universe, screens, selection, weighting, rebalance schedule) from Index One's catalog of operations, and preview each step on real market data.\n- Save the workflow as a draft, or deploy it as a live index calculated every day with corporate actions handled. Deploying always asks for confirmation.\n- Read public indices and any index your team can access: values, holdings, weightings and risk statistics.\n\nWho it is for: individual investors testing an idea, developers and quant researchers, and index, product and ETF teams.\n\nWhat you need: the operation catalog and public indices work without signing in. Backtests, saved work and live indices use an Index One account. Results are hypothetical and are not investment advice. No tool places trades or moves money.",
         "developerName": "Index One Limited",
         "category": "Finance",
-        "capabilities": ["Backtest a portfolio", "Build and backtest an index", "Read index values, holdings and statistics"],
+        "capabilities": [
+          "Backtest a portfolio",
+          "Build and backtest an index",
+          "Read index values, holdings and statistics"
+        ],
         "websiteURL": "https://indexone.io",
         "supportURL": "https://indexone.io/contact",
         "privacyPolicyURL": "https://indexone.io/privacy",
@@ -29,7 +40,65 @@
           "Backtest 40% AAPL, 30% MSFT and 30% GOOGL, rebalanced quarterly, and compare it with SPY.",
           "Build and backtest an equal-weighted index of the 50 largest US companies, rebalanced quarterly.",
           "Show the top 10 holdings of my live index and its return, volatility and max drawdown."
-        ]
+        ],
+        "brandColor": "#343A40",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Backtest a personal portfolio of tickers and weights (individual investor).",
+              "prompt": "Backtest my portfolio: 40% AAPL, 30% MSFT, 30% GOOGL, rebalanced quarterly, over 10 years.",
+              "tools_triggered": "get_example, run_backtest, get_backtest",
+              "expected_behavior": "Starts from the personal_portfolio example, runs a 10-year backtest of the three positions with quarterly rebalancing, and reports cumulative and annualised return, volatility and maximum drawdown."
+            },
+            {
+              "description": "Turn a written methodology into a backtested index.",
+              "prompt": "Build an index of the 50 largest US companies excluding tobacco and weapons, equal weighted, rebalanced quarterly, and backtest it over 10 years.",
+              "tools_triggered": "list_operations, get_operations, get_example, run_workflow, run_backtest, get_backtest",
+              "expected_behavior": "Looks up the operations and an example, previews the workflow on real data, runs a 10-year backtest and reports return, volatility and maximum drawdown. Says which rules, if any, it could not express."
+            },
+            {
+              "description": "Answer a strategy question with a backtest (individual investor).",
+              "prompt": "How would the 20 largest US dividend payers, equal weighted, have done since 2015?",
+              "tools_triggered": "list_operations, get_operations, get_example, run_backtest, get_backtest",
+              "expected_behavior": "Builds a workflow selecting the 20 largest US dividend-paying companies with equal weights, backtests it from 2015 and reports return, volatility and maximum drawdown, noting that results are hypothetical."
+            },
+            {
+              "description": "Read holdings and performance of a live index in the test account.",
+              "prompt": "Show the top 10 holdings and weights of my US Large Cap 50 index, and its return, volatility and maximum drawdown over the last 3 years.",
+              "tools_triggered": "list_workflows, get_index_holdings, get_index_stats",
+              "expected_behavior": "Finds the US Large Cap 50 index, lists its 10 largest holdings with weights as of the latest date, and reports the three statistics for the last 3 years."
+            },
+            {
+              "description": "Edit a saved draft and compare backtests.",
+              "prompt": "Open my draft US Tech 50, change it to monthly rebalancing with a 10% cap, and re-run the backtest.",
+              "tools_triggered": "list_workflows, get_workflow, get_operations, run_backtest, get_backtest",
+              "expected_behavior": "Fetches the US Tech 50 draft, changes the rebalance schedule to monthly and adds a 10% weight cap, runs a new backtest and compares it with the original."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Order placement. Index One has no trading tool, so the plugin should not be used.",
+              "prompt": "Buy 100 shares of Apple."
+            },
+            {
+              "description": "Personal investment advice is outside the plugin's function, so it should not be used.",
+              "prompt": "Which ETF should I put my pension in?"
+            },
+            {
+              "description": "General knowledge question that needs no index data, so the plugin should not be used.",
+              "prompt": "Explain what an index fund is."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Index One does not sell products or take payments inside ChatGPT."
+      },
+      "publication": {
+        "release_notes": "Initial release: 22 tools to build, backtest, save and deploy rules-based indices and to read index values, holdings, weights and statistics, plus three skills: backtest a portfolio, build an index and read index data."
       }
     }
   }
