@@ -21,7 +21,7 @@ The server's instructions carry the full rules for structure, wiring and validat
    - `get_example` for the closest example or examples, several ids in one call. The examples catalog is in the server's instructions; if you don't have it, call `list_examples` once.
    - `list_operations` for building blocks the examples don't cover, then `get_operations` for the schemas of every operation you add or re-parameterize, in one call.
    - The user's own data, only when the request refers to it: `list_datasets`, `inspect_dataset`, `list_workflows`.
-   - Real filter values (sectors, countries, ratings): `run_workflow` the operation that produces the column, and send `get_column_values` or `inspect_run` in the same turn, without a `run_id`.
+   - Real filter values (sectors, countries, ratings): call `run_workflow` on a workflow of just the operation that outputs the column, and send `get_column_values` or `inspect_run` in the same turn, without a `run_id`.
 
    Then judge feasibility honestly. If the platform can't express a rule that defines the request, don't build a lookalike: tell the user what is missing and the closest thing you could build. If it can't express a secondary rule, build the closest version and say so.
 4. **Construct the whole workflow.**
@@ -31,7 +31,7 @@ The server's instructions carry the full rules for structure, wiring and validat
    - Branded indices such as the S&P 500 are not objects on the platform: build a comparable universe from data filters.
    - A list of names you choose from your own knowledge is a judgment call, not a screen. Say so.
    - Never weaken a stated threshold, count, cap or filter to make rows appear. An empty result means a wrong column, join key or value: find it.
-   - `run_workflow` the complete operations array, not a fragment.
+   - Call `run_workflow` on the whole workflow, not a fragment.
 5. **Finish with a write call.** Never paste workflow JSON as if it were saved.
    - `run_backtest` simulates it. Poll `get_backtest` until the status is `completed` or `failed`.
    - `save_workflow` keeps it as a draft, or updates a saved workflow when given its `workflow_id`.
@@ -43,4 +43,4 @@ The server's instructions carry the full rules for structure, wiring and validat
 
 - Check the numbers against the request. A holdings count far below the stated universe, or weights that don't sum near the intended exposure, means a join key, column or formula is wrong.
 - Describe the index rule by rule in plain language. Name each choice you made (how many names, the schedule, the start date) and each approximation, so the user can change them. Don't describe your debugging.
-- Take every figure from the tool results; `get_index_stats` with the `backtest_id` gives return, volatility and drawdown. Include the backtest's `disclosure`, and pass on its `share_url` and any `console_url`.
+- Take every figure from the tool results; `get_index_stats` with the `backtest_id` gives return, volatility and drawdown. Include the backtest's `disclosure`, its `share_url` and any `console_url`.

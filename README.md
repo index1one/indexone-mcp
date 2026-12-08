@@ -14,7 +14,7 @@ Remote [MCP](https://modelcontextprotocol.io) server for [Index One](https://ind
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=indexone&config=eyJ1cmwiOiJodHRwczovL21jcC5pbmRleG9uZS5pbyJ9)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Index_One-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522indexone%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.indexone.io%2522%257D)
 
-This repository holds the server's registry manifest, tool reference and client examples, and a plugin that adds the server and three skills, in the formats Claude Code, Claude, ChatGPT, Codex, Cursor and Gemini CLI read. Index One hosts the server: there is nothing to install or run locally, and the server's code is not open source.
+This repository holds the server's registry manifest and a plugin that adds the server and three skills, in the formats Claude Code, Claude, ChatGPT, Codex, Cursor and Gemini CLI read. Index One hosts the server: there is nothing to install or run locally, and the server's code is not open source.
 
 ## What it does
 
@@ -93,11 +93,11 @@ This installs the three skills (below) into Claude Code, Codex, Cursor and other
 
 ### Any other client
 
-Point it at `https://mcp.indexone.io`. The server publishes OAuth discovery documents, accepts Client ID Metadata Documents and dynamic client registration, and accepts loopback redirects on any port. A client that cannot do OAuth sends a team API key in the `x-api-key` header; create keys in the Index One console under **Team → API keys**. [`examples/`](examples/) has a raw JSON-RPC call over curl and a Python client on the official MCP SDK, both with an API key.
+Point it at `https://mcp.indexone.io`. The server publishes OAuth discovery documents, accepts Client ID Metadata Documents and dynamic client registration, and accepts loopback redirects on any port. A client that cannot do OAuth sends a team API key in the `x-api-key` header; create keys in the Index One console under **Team → API keys**. The [connection guide](https://indexone.io/docs/mcp/connect) has a raw call over curl and a Python client.
 
 ## Without signing in
 
-Some tools answer without an account: `list_operations`, `get_operations`, `list_examples`, `get_example`, `validate_workflow`, and the six `get_index*` tools on public indices. Any other call, or a private index, asks for sign-in. For now the `initialize` handshake also asks for sign-in, so most clients sign in when they connect; clients on protocol revision 2026-07-28, which skip the handshake, can call these tools signed out.
+A client can connect without an account and call `list_operations`, `get_operations`, `list_examples`, `get_example`, `validate_workflow`, and `list_workflows` and the six `get_index*` tools on public indices. Any other call, or a private index, asks for sign-in.
 
 Calls are rate-limited to 60 a minute per team, and 30 a minute per IP address when signed out. `run_backtest`, `save_workflow` and `deploy_index` also share a limit of 10 a minute. Over a limit you get `429` with `Retry-After`.
 
@@ -107,7 +107,7 @@ The free Explore plan includes the API and this MCP server: 1 seat, 5 backtests 
 
 ## Tools
 
-Full reference with every description and parameter: [**TOOLS.md**](TOOLS.md).
+Full reference with every description and parameter: [indexone.io/docs/mcp/tools](https://indexone.io/docs/mcp/tools).
 
 | Group | Tools |
 |---|---|

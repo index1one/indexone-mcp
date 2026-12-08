@@ -9,7 +9,7 @@ description: Find Index One indices, your team's or public ones, and read their 
 
 - An id goes straight to the read tools: `idx_...` for a live index, `bkt_...` for a backtest.
 - To find one by name, call `list_workflows` with `scope` set to `team` (the default when signed in), `public` (the default signed out) or `all`, and `search` holding every fragment the name might carry, in one call. The plain listing is cut at `limit`, so search rather than page through it.
-- Without signing in, the `get_index*` tools read public indices by id. Finding indices by name and reading your team's indices need sign-in.
+- Without signing in, you can find public indices by name and read them. Your team's indices need sign-in.
 
 ## Read it
 
@@ -29,8 +29,8 @@ Times are `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS`, in UTC.
 
 - Every figure comes from a tool result, or from arithmetic on one that you show. Don't estimate or fill gaps. When a tool returns a downsampled series or a capped list, say what it covers.
 - A return over a period ("this year", "the past 30 days") runs from the last close on or before the period's start to the latest close in the data. Name both dates.
-- For anything beyond simple arithmetic, such as a correlation or a comparison across many series, compute it: `run_workflow` a preview that reads the data through the platform's operations and ends in its free-form code operation (find it with `list_operations`), and return the small table that answers the question.
-- Pass on the `console_url` a result carries.
+- For anything beyond simple arithmetic, such as a correlation or a comparison across many series, compute it with `run_workflow`: a workflow whose operations read the data and whose last one is the free-form code operation (find it with `list_operations`). Return the small table that answers the question.
+- Give the `console_url` a result carries.
 - Change an index only when the user asks for a change (build-index skill).
 
 ## Compare with a benchmark
