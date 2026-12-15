@@ -21,7 +21,7 @@ The server's instructions carry the full rules for structure, wiring and validat
    - `get_example` for the closest example or examples, several ids in one call. The examples catalog is in the server's instructions; if you don't have it, call `list_examples` once.
    - `list_operations` for building blocks the examples don't cover, then `get_operations` for the schemas of every operation you add or re-parameterize, in one call.
    - The user's own data, only when the request refers to it: `list_datasets`, `inspect_dataset`, `list_workflows`.
-   - Real filter values (sectors, countries, ratings): call `run_workflow` on a workflow of just the operation that outputs the column, and send `get_column_values` or `inspect_run` in the same turn, without a `run_id`.
+   - Real filter values (sectors, countries, ratings) come from the data: preview the draft with `run_workflow` before it restricts that attribute, and send `get_column_values` in the same turn, without a `run_id`.
 
    Then judge feasibility honestly. If the platform can't express a rule that defines the request, don't build a lookalike: tell the user what is missing and the closest thing you could build. If it can't express a secondary rule, build the closest version and say so.
 4. **Construct the whole workflow.**

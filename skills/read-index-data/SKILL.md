@@ -29,7 +29,6 @@ Times are `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS`, in UTC.
 
 - Every figure comes from a tool result, or from arithmetic on one that you show. Don't estimate or fill gaps. When a tool returns a downsampled series or a capped list, say what it covers.
 - A return over a period ("this year", "the past 30 days") runs from the last close on or before the period's start to the latest close in the data. Name both dates.
-- For anything beyond simple arithmetic, such as a correlation or a comparison across many series, compute it with `run_workflow`: a workflow whose operations read the data and whose last one is the free-form code operation (find it with `list_operations`). Return the small table that answers the question.
 - Give the `console_url` a result carries.
 - Change an index only when the user asks for a change (build-index skill).
 
