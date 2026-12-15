@@ -6,94 +6,24 @@ Remote [MCP](https://modelcontextprotocol.io) server for [Index One](https://ind
 |---|---|
 | **Endpoint** | `https://mcp.indexone.io` |
 | **Transport** | Streamable HTTP (stateless, POST only) |
-| **Sign-in** | OAuth 2.1 with your Index One account, in every client below. A team API key in `x-api-key` also works |
+| **Sign-in** | OAuth 2.1 with your Index One account |
 | **Tools** | 22 |
-| **Registry** | [`io.indexone/mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=io.indexone) |
-| **Docs** | https://indexone.io/docs/mcp |
+| **Registry** | [io.indexone/mcp](https://registry.modelcontextprotocol.io/v0/servers?search=io.indexone) |
+| **Docs** | [indexone.io/docs/mcp](https://indexone.io/docs/mcp) |
 
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=indexone&config=eyJ1cmwiOiJodHRwczovL21jcC5pbmRleG9uZS5pbyJ9)
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Index_One-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522indexone%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.indexone.io%2522%257D)
-
-This repository holds the server's registry manifest and a plugin that adds the server and three skills, in the formats Claude Code, Claude, Codex, Cursor and Gemini CLI read. Index One hosts the server: there is nothing to install or run locally, and the server's code is not open source.
+This repository holds the server's registry manifest and a plugin that adds the server and three skills to Claude, Claude Code, Codex, Cursor and Gemini CLI. Index One hosts the server: nothing runs on your machine, and the server's code is not open source.
 
 ## What it does
 
 - **Backtest a portfolio.** Give tickers and weights, such as `40% AAPL, 30% MSFT, 30% GOOGL` or `SPY 60 / AGG 40`. The agent copies the `personal_portfolio` example with your rows, backtests it, and reports the return, volatility and maximum drawdown with a link to share the result.
-- **Build and deploy an index.** Describe an index or paste a methodology. The agent finds operations and examples, previews each step on real market data, backtests the workflow, saves it as a draft, and deploys it as a live index calculated every day.
+- **Build and deploy an index.** Describe an index or paste a methodology. The agent finds operations and examples, previews the workflow on real market data, backtests it, saves it as a draft, and deploys it as a live index calculated every day.
 - **Read index data.** Values, holdings, target weights, universes and risk statistics for your team's indices and public ones.
 
 Every completed backtest result carries a `disclosure` (a hypothetical backtest is not investment advice), a `share_url` that opens it in Index One's data viewer, and the account's `usage` against its plan; `get_index_stats` gives its risk and return figures. The server is a tool surface, not a chatbot: your client's model does the reasoning.
 
-## Install
+## Connecting
 
-Every client signs in with OAuth: you log in with your Index One email and password in a browser window, and no key goes in a config file.
-
-### Claude Code
-
-```bash
-claude mcp add --transport http indexone https://mcp.indexone.io
-```
-
-Then run `/mcp` in a session and sign in. To get the server together with the skills, install the plugin instead:
-
-```text
-/plugin marketplace add index1one/indexone-mcp
-/plugin install index-one@indexone
-```
-
-### Claude (web and Desktop)
-
-**Settings → Connectors → Add custom connector**, paste `https://mcp.indexone.io`, leave the advanced OAuth fields empty, and sign in.
-
-### ChatGPT
-
-At [chatgpt.com/plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**. Paste `https://mcp.indexone.io` and sign in.
-
-### Cursor
-
-Use the **Add to Cursor** button above, or add the server to `~/.cursor/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "indexone": { "url": "https://mcp.indexone.io" }
-  }
-}
-```
-
-The button opens this install link: `cursor://anysphere.cursor-deeplink/mcp/install?name=indexone&config=eyJ1cmwiOiJodHRwczovL21jcC5pbmRleG9uZS5pbyJ9`
-
-### VS Code
-
-Use the **Install in VS Code** button above, or add the server to `.vscode/mcp.json`:
-
-```json
-{
-  "servers": {
-    "indexone": { "type": "http", "url": "https://mcp.indexone.io" }
-  }
-}
-```
-
-### Gemini CLI
-
-```bash
-gemini extensions install https://github.com/index1one/indexone-mcp
-```
-
-The extension adds the server, the three skills and a short context file. To add only the server, run `gemini mcp add --transport http indexone https://mcp.indexone.io`. Sign in with `/mcp auth indexone`.
-
-### Skills for any agent
-
-```bash
-npx skills add https://indexone.io
-```
-
-This installs the three skills (below) into Claude Code, Codex, Cursor and other agents that read Agent Skills. Add the server as well; the skills use its tools.
-
-### Any other client
-
-Point it at `https://mcp.indexone.io`. The server publishes OAuth discovery documents, accepts Client ID Metadata Documents and dynamic client registration, and accepts loopback redirects on any port. A client that cannot do OAuth sends a team API key in the `x-api-key` header; create keys in the Index One console under **Team → API keys**. The [connection guide](https://indexone.io/docs/mcp/connect) has a raw call over curl and a Python client.
+Add `https://mcp.indexone.io` as a remote MCP server in your client and sign in with your Index One account in the browser window it opens. The [connection guide](https://indexone.io/docs/mcp/connect) has the steps for Claude, Claude Code, ChatGPT, Cursor, VS Code, Gemini CLI and other clients.
 
 ## Without signing in
 
@@ -103,7 +33,7 @@ Calls are rate-limited to 60 a minute per team, and 30 a minute per IP address w
 
 ## Plans
 
-The free Explore plan includes the API and this MCP server: 1 seat, 5 backtests a month over full point-in-time history, 10 AI messages a month, 1 API key, and 1 live index. The live index is calculated at the end of each day and is private to your account. Paid plans are at [indexone.io/pricing](https://indexone.io/pricing). When a call goes past the plan, the error says so with a link to that page.
+The free Explore plan includes this MCP server: 1 seat, 5 backtests a month over full point-in-time history, 10 AI messages a month, and 1 live index. The live index is calculated at the end of each day and is private to your account. Paid plans are at [indexone.io/pricing](https://indexone.io/pricing). When a call goes past the plan, the error says so with a link to that page.
 
 ## Tools
 
@@ -123,37 +53,26 @@ Writes are narrow. An agent can run backtests, save drafts and deploy an index; 
 
 An index is a workflow: a graph of operations from a trigger that sets the schedule, through selection, filtering and weighting, to a step that stores the holdings. Agents look up operation names, dataset ids, columns and filter values with the tools rather than guessing them. The usual order:
 
-```text
-list_operations     what operations exist
-get_example         copy the wiring of the closest example
-get_operations      exact parameter schemas
-inspect_dataset     real columns and values (get_column_values after a preview run)
-run_workflow        preview the whole workflow on real data; nothing is saved
-run_backtest        validate and simulate; returns a backtest_id at once, poll get_backtest
-save_workflow       keep it as a draft
-deploy_index        make it a live index (confirm=true)
-```
+1. `list_operations`: what operations exist.
+2. `get_example`: copy the wiring of the closest example.
+3. `get_operations`: exact parameter schemas.
+4. `inspect_dataset`: real columns and values (`get_column_values` after a preview run).
+5. `run_workflow`: preview the whole workflow on real data; nothing is saved.
+6. `run_backtest`: validate and simulate; returns a `backtest_id` at once, then poll `get_backtest`.
+7. `save_workflow`: keep it as a draft.
+8. `deploy_index`: make it a live index (`confirm=true`).
 
 The server's instructions and the `build-index` skill carry the full working order.
 
 ## The plugin
 
-The repository root is a plugin in the formats each client reads:
-
-| File | Read by |
-|---|---|
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code, the Claude plugin directory and Codex |
-| `.cursor-plugin/plugin.json` | Cursor |
-| `gemini-extension.json`, `GEMINI.md` | Gemini CLI |
-| `skills/` | All of them |
-
-The skills are instructions only:
+The plugin adds one remote MCP server, `https://mcp.indexone.io`, and three skills. The skills are instructions only:
 
 - `build-index` builds, backtests and deploys an index from a description or methodology.
 - `backtest-portfolio` backtests tickers and weights, reports and shares the result, and compares it with a benchmark.
 - `read-index-data` finds indices and reads their values, holdings, weights and statistics.
 
-The plugin runs nothing on your machine. It adds one remote MCP server, `https://mcp.indexone.io`; tool calls send their arguments there, and sign-in goes through Index One's OAuth.
+The plugin runs nothing on your machine. Tool calls send their arguments to the server, and sign-in goes through Index One's OAuth.
 
 ## Notes
 
